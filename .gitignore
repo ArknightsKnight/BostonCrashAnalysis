@@ -1,4 +1,14 @@
-.Rproj.user
+# RStudio temporary files
+.Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
+
+# Raw datasets
+data/*.csv
+data/*.rds
+data/*.RData
+
+# Operating system files
+.DS_Store
+Thumbs.db
