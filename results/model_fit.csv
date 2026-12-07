@@ -1,0 +1,2 @@
+converged,rank,columns,aic,null_deviance,residual_deviance,max_dummy_vif,min_cell
+True,29,29,24191.3965558191,25453.977855164274,24133.3965558191,4.7806361501571795,11
