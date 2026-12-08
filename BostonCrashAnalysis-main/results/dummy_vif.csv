@@ -1,0 +1,29 @@
+"term","vif"
+"Time_PeriodNight",1.39187034565603
+"Time_PeriodAfternoon",1.49666918593085
+"Time_PeriodEvening",1.46021431171318
+"Collision_TypeAngle",1.25645173942133
+"Collision_TypeFront to Front",1.01713264141656
+"Collision_TypeFront to Rear",1.02040935288007
+"Collision_TypeHead-on",1.07058024043662
+"Collision_TypeRear to Side",1.00449302567566
+"Collision_TypeRear-to-rear",1.0067491829574
+"Collision_TypeSideswipe, opposite direction",1.03702443447944
+"Collision_TypeSideswipe, same direction",1.31095567930327
+"Collision_TypeSingle vehicle crash",4.78063615015732
+"WeatherCloudy",1.10626616363355
+"WeatherOther adverse weather",1.0491193012416
+"WeatherRain",3.54890423506454
+"WeatherWinter precipitation",2.00155200513173
+"Road_ConditionOther",1.00820031360018
+"Road_ConditionSnow/Ice",1.91215130439236
+"Road_ConditionWet",3.60248956351441
+"Vehicle_CountSingle vehicle",4.48110889980296
+"Vehicle_CountThree vehicles",1.11660989511298
+"Vehicle_CountFour or more vehicles",1.05631049870577
+"Has_Passenger_Car",1.51434115459442
+"Has_Light_Truck",1.5865506045369
+"Has_Heavy_Truck",1.15136568931022
+"Has_Bus",1.05821619013594
+"Has_Motorcycle",1.04974528395698
+"Has_Other_Vehicle",1.01052268708682

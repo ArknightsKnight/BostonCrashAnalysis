@@ -1,0 +1,40 @@
+"predictor","level","no_injury","injury"
+"Time_Period","Morning",4105,1656
+"Time_Period","Night",1994,825
+"Time_Period","Afternoon",5348,2180
+"Time_Period","Evening",3489,1488
+"Collision_Type","Rear-end",6058,2119
+"Collision_Type","Angle",2237,1327
+"Collision_Type","Front to Front",85,81
+"Collision_Type","Front to Rear",126,98
+"Collision_Type","Head-on",216,316
+"Collision_Type","Rear to Side",22,15
+"Collision_Type","Rear-to-rear",52,17
+"Collision_Type","Sideswipe, opposite direction",224,140
+"Collision_Type","Sideswipe, same direction",3143,630
+"Collision_Type","Single vehicle crash",2773,1406
+"Weather","Clear",10685,4537
+"Weather","Cloudy",1798,652
+"Weather","Other adverse weather",89,50
+"Weather","Rain",2021,751
+"Weather","Winter precipitation",343,159
+"Road_Condition","Dry",11946,4994
+"Road_Condition","Other",25,11
+"Road_Condition","Snow/Ice",325,137
+"Road_Condition","Wet",2640,1007
+"Vehicle_Count","Two vehicles",9952,3462
+"Vehicle_Count","Single vehicle",2870,1642
+"Vehicle_Count","Three vehicles",1711,732
+"Vehicle_Count","Four or more vehicles",403,313
+"Has_Passenger_Car","0",2806,1274
+"Has_Passenger_Car","1",12130,4875
+"Has_Light_Truck","0",7601,3280
+"Has_Light_Truck","1",7335,2869
+"Has_Heavy_Truck","0",13716,5855
+"Has_Heavy_Truck","1",1220,294
+"Has_Bus","0",14591,6001
+"Has_Bus","1",345,148
+"Has_Motorcycle","0",14760,5845
+"Has_Motorcycle","1",176,304
+"Has_Other_Vehicle","0",14856,6130
+"Has_Other_Vehicle","1",80,19
