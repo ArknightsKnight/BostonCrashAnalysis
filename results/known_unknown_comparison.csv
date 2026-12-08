@@ -1,101 +1,101 @@
-group,outcome,Freq,share,variable
-Afternoon,Known,10461,0.3515239087334924,Time_Period
-Afternoon,Unknown,1156,0.31217931406967325,Time_Period
-Evening,Known,7133,0.23969219395813032,Time_Period
-Evening,Unknown,934,0.25222792330542804,Time_Period
-Missing predictor,Known,25,0.0008400819920024195,Time_Period
-Missing predictor,Unknown,19,0.005130974885228194,Time_Period
-Morning,Known,8109,0.2724889949259048,Time_Period
-Morning,Unknown,912,0.24628679449095328,Time_Period
-Night,Known,4031,0.1354548203904701,Time_Period
-Night,Unknown,682,0.18417499324871725,Time_Period
-Angle,Known,4873,0.1637487818811116,Collision_Type
-Angle,Unknown,570,0.1539292465568458,Collision_Type
-Front to Front,Known,258,0.008669646157464968,Collision_Type
-Front to Front,Unknown,158,0.04266810694031866,Collision_Type
-Front to Rear,Known,335,0.01125709869283242,Collision_Type
-Front to Rear,Unknown,189,0.05103969754253308,Collision_Type
-Head-on,Known,735,0.024698410564871133,Collision_Type
-Head-on,Unknown,84,0.022684310018903593,Collision_Type
-Missing predictor,Known,988,0.033200040323935615,Collision_Type
-Missing predictor,Unknown,576,0.1555495544153389,Collision_Type
-Rear to Side,Known,48,0.0016129574246446453,Collision_Type
-Rear to Side,Unknown,26,0.0070213340534701595,Collision_Type
-Rear-end,Known,11011,0.3700057125575456,Collision_Type
-Rear-end,Unknown,668,0.18039427491223334,Collision_Type
-Rear-to-rear,Known,104,0.003494741086730065,Collision_Type
-Rear-to-rear,Unknown,14,0.003780718336483932,Collision_Type
-"Sideswipe, opposite direction",Known,529,0.017776134950771197,Collision_Type
-"Sideswipe, opposite direction",Unknown,160,0.043208209559816364,Collision_Type
-"Sideswipe, same direction",Known,5236,0.17594677240498674,Collision_Type
-"Sideswipe, same direction",Unknown,666,0.17985417229273562,Collision_Type
-Single vehicle crash,Known,5642,0.18958970395510602,Collision_Type
-Single vehicle crash,Unknown,592,0.15987037537132054,Collision_Type
-Clear,Known,20271,0.6811720823952417,Weather
-Clear,Unknown,2450,0.6616257088846881,Weather
-Cloudy,Known,3272,0.10994993111327665,Weather
-Cloudy,Unknown,251,0.06778287874696193,Weather
-Missing predictor,Known,1599,0.053731644208474746,Weather
-Missing predictor,Unknown,432,0.11666216581150418,Weather
-Other adverse weather,Known,201,0.0067542592156994525,Weather
-Other adverse weather,Unknown,51,0.013772616797191467,Weather
-Rain,Known,3705,0.12450015121475856,Weather
-Rain,Unknown,412,0.11126113961652714,Weather
-Winter precipitation,Known,711,0.023891931852548808,Weather
-Winter precipitation,Unknown,107,0.028895490143127193,Weather
-Dry,Known,22902,0.7695823112335763,Road_Condition
-Dry,Unknown,2444,0.660005401026195,Road_Condition
-Missing predictor,Known,1202,0.040391142175476326,Road_Condition
-Missing predictor,Unknown,604,0.1631109910883068,Road_Condition
-Other,Known,51,0.0017137672636849356,Road_Condition
-Other,Unknown,16,0.004320820955981636,Road_Condition
-Snow/Ice,Known,649,0.021808528512382807,Road_Condition
-Snow/Ice,Unknown,113,0.03051579800162031,Road_Condition
-Wet,Known,4955,0.16650425081487955,Road_Condition
-Wet,Unknown,526,0.1420469889278963,Road_Condition
-Four or more vehicles,Known,1037,0.03484660102826036,Vehicle_Count
-Four or more vehicles,Unknown,132,0.035646772886848505,Vehicle_Count
-Missing predictor,Known,0,0.0,Vehicle_Count
-Missing predictor,Unknown,1,0.00027005130974885227,Vehicle_Count
-Single vehicle,Known,6420,0.21573305554622133,Vehicle_Count
-Single vehicle,Unknown,823,0.22225222792330543,Vehicle_Count
-Three vehicles,Known,3413,0.1146879935481703,Vehicle_Count
-Three vehicles,Unknown,324,0.08749662435862814,Vehicle_Count
-Two vehicles,Known,18889,0.6347323498773481,Vehicle_Count
-Two vehicles,Unknown,2423,0.654334323521469,Vehicle_Count
-0.0,Known,5740,0.1928828253637555,Has_Passenger_Car
-0.0,Unknown,578,0.15608965703483663,Has_Passenger_Car
-1.0,Known,23693,0.7961625054605329,Has_Passenger_Car
-1.0,Unknown,2820,0.7615446934917635,Has_Passenger_Car
-Missing predictor,Known,326,0.01095466917571155,Has_Passenger_Car
-Missing predictor,Unknown,305,0.08236564947339994,Has_Passenger_Car
-0.0,Known,14985,0.5035451460062502,Has_Light_Truck
-0.0,Unknown,1738,0.46934917634350526,Has_Light_Truck
-1.0,Known,14245,0.4786787190429786,Has_Light_Truck
-1.0,Unknown,1479,0.3994058871185525,Has_Light_Truck
-Missing predictor,Known,529,0.017776134950771197,Has_Light_Truck
-Missing predictor,Unknown,486,0.1312449365379422,Has_Light_Truck
-0.0,Known,26920,0.9046002889882052,Has_Heavy_Truck
-0.0,Unknown,2822,0.7620847961112611,Has_Heavy_Truck
-1.0,Known,2109,0.0708693168453241,Has_Heavy_Truck
-1.0,Unknown,235,0.06346205779098028,Has_Heavy_Truck
-Missing predictor,Known,730,0.024530394166470647,Has_Heavy_Truck
-Missing predictor,Unknown,646,0.17445314609775858,Has_Heavy_Truck
-0.0,Known,28309,0.9512752444638597,Has_Bus
-0.0,Unknown,2950,0.7966513637591143,Has_Bus
-1.0,Known,692,0.02325346953862697,Has_Bus
-1.0,Unknown,101,0.027275182284634082,Has_Bus
-Missing predictor,Known,758,0.025471285997513356,Has_Bus
-Missing predictor,Unknown,652,0.17607345395625168,Has_Bus
-0.0,Known,28315,0.9514768641419402,Has_Motorcycle
-0.0,Unknown,2948,0.7961112611396165,Has_Motorcycle
-1.0,Known,684,0.022984643301186197,Has_Motorcycle
-1.0,Unknown,102,0.027545233594382934,Has_Motorcycle
-Missing predictor,Known,760,0.02553849255687355,Has_Motorcycle
-Missing predictor,Unknown,653,0.17634350526600054,Has_Motorcycle
-0.0,Known,28847,0.9693538089317517,Has_Other_Vehicle
-0.0,Unknown,3019,0.815284904131785,Has_Other_Vehicle
-1.0,Known,147,0.004939682112974226,Has_Other_Vehicle
-1.0,Unknown,27,0.007291385363219011,Has_Other_Vehicle
-Missing predictor,Known,765,0.025706508955274036,Has_Other_Vehicle
-Missing predictor,Unknown,657,0.17742371050499595,Has_Other_Vehicle
+"group","outcome","Freq","share","variable"
+"Afternoon","Known",10461,0.351523908733492,"Time_Period"
+"Evening","Known",7133,0.23969219395813,"Time_Period"
+"Missing predictor","Known",25,0.00084008199200242,"Time_Period"
+"Morning","Known",8109,0.272488994925905,"Time_Period"
+"Night","Known",4031,0.13545482039047,"Time_Period"
+"Afternoon","Unknown",1156,0.312179314069673,"Time_Period"
+"Evening","Unknown",934,0.252227923305428,"Time_Period"
+"Missing predictor","Unknown",19,0.00513097488522819,"Time_Period"
+"Morning","Unknown",912,0.246286794490953,"Time_Period"
+"Night","Unknown",682,0.184174993248717,"Time_Period"
+"Angle","Known",4873,0.163748781881112,"Collision_Type"
+"Front to Front","Known",258,0.00866964615746497,"Collision_Type"
+"Front to Rear","Known",335,0.0112570986928324,"Collision_Type"
+"Head-on","Known",735,0.0246984105648711,"Collision_Type"
+"Missing predictor","Known",988,0.0332000403239356,"Collision_Type"
+"Rear to Side","Known",48,0.00161295742464465,"Collision_Type"
+"Rear-end","Known",11011,0.370005712557546,"Collision_Type"
+"Rear-to-rear","Known",104,0.00349474108673006,"Collision_Type"
+"Sideswipe, opposite direction","Known",529,0.0177761349507712,"Collision_Type"
+"Sideswipe, same direction","Known",5236,0.175946772404987,"Collision_Type"
+"Single vehicle crash","Known",5642,0.189589703955106,"Collision_Type"
+"Angle","Unknown",570,0.153929246556846,"Collision_Type"
+"Front to Front","Unknown",158,0.0426681069403187,"Collision_Type"
+"Front to Rear","Unknown",189,0.0510396975425331,"Collision_Type"
+"Head-on","Unknown",84,0.0226843100189036,"Collision_Type"
+"Missing predictor","Unknown",576,0.155549554415339,"Collision_Type"
+"Rear to Side","Unknown",26,0.00702133405347016,"Collision_Type"
+"Rear-end","Unknown",668,0.180394274912233,"Collision_Type"
+"Rear-to-rear","Unknown",14,0.00378071833648393,"Collision_Type"
+"Sideswipe, opposite direction","Unknown",160,0.0432082095598164,"Collision_Type"
+"Sideswipe, same direction","Unknown",666,0.179854172292736,"Collision_Type"
+"Single vehicle crash","Unknown",592,0.159870375371321,"Collision_Type"
+"Clear","Known",20271,0.681172082395242,"Weather"
+"Cloudy","Known",3272,0.109949931113277,"Weather"
+"Missing predictor","Known",1599,0.0537316442084747,"Weather"
+"Other adverse weather","Known",201,0.00675425921569945,"Weather"
+"Rain","Known",3705,0.124500151214759,"Weather"
+"Winter precipitation","Known",711,0.0238919318525488,"Weather"
+"Clear","Unknown",2450,0.661625708884688,"Weather"
+"Cloudy","Unknown",251,0.0677828787469619,"Weather"
+"Missing predictor","Unknown",432,0.116662165811504,"Weather"
+"Other adverse weather","Unknown",51,0.0137726167971915,"Weather"
+"Rain","Unknown",412,0.111261139616527,"Weather"
+"Winter precipitation","Unknown",107,0.0288954901431272,"Weather"
+"Dry","Known",22902,0.769582311233576,"Road_Condition"
+"Missing predictor","Known",1202,0.0403911421754763,"Road_Condition"
+"Other","Known",51,0.00171376726368494,"Road_Condition"
+"Snow/Ice","Known",649,0.0218085285123828,"Road_Condition"
+"Wet","Known",4955,0.16650425081488,"Road_Condition"
+"Dry","Unknown",2444,0.660005401026195,"Road_Condition"
+"Missing predictor","Unknown",604,0.163110991088307,"Road_Condition"
+"Other","Unknown",16,0.00432082095598164,"Road_Condition"
+"Snow/Ice","Unknown",113,0.0305157980016203,"Road_Condition"
+"Wet","Unknown",526,0.142046988927896,"Road_Condition"
+"Four or more vehicles","Known",1037,0.0348466010282604,"Vehicle_Count"
+"Missing predictor","Known",0,0,"Vehicle_Count"
+"Single vehicle","Known",6420,0.215733055546221,"Vehicle_Count"
+"Three vehicles","Known",3413,0.11468799354817,"Vehicle_Count"
+"Two vehicles","Known",18889,0.634732349877348,"Vehicle_Count"
+"Four or more vehicles","Unknown",132,0.0356467728868485,"Vehicle_Count"
+"Missing predictor","Unknown",1,0.000270051309748852,"Vehicle_Count"
+"Single vehicle","Unknown",823,0.222252227923305,"Vehicle_Count"
+"Three vehicles","Unknown",324,0.0874966243586281,"Vehicle_Count"
+"Two vehicles","Unknown",2423,0.654334323521469,"Vehicle_Count"
+"0","Known",5740,0.192882825363756,"Has_Passenger_Car"
+"1","Known",23693,0.796162505460533,"Has_Passenger_Car"
+"Missing predictor","Known",326,0.0109546691757115,"Has_Passenger_Car"
+"0","Unknown",578,0.156089657034837,"Has_Passenger_Car"
+"1","Unknown",2820,0.761544693491763,"Has_Passenger_Car"
+"Missing predictor","Unknown",305,0.0823656494733999,"Has_Passenger_Car"
+"0","Known",14985,0.50354514600625,"Has_Light_Truck"
+"1","Known",14245,0.478678719042979,"Has_Light_Truck"
+"Missing predictor","Known",529,0.0177761349507712,"Has_Light_Truck"
+"0","Unknown",1738,0.469349176343505,"Has_Light_Truck"
+"1","Unknown",1479,0.399405887118553,"Has_Light_Truck"
+"Missing predictor","Unknown",486,0.131244936537942,"Has_Light_Truck"
+"0","Known",26920,0.904600288988205,"Has_Heavy_Truck"
+"1","Known",2109,0.0708693168453241,"Has_Heavy_Truck"
+"Missing predictor","Known",730,0.0245303941664706,"Has_Heavy_Truck"
+"0","Unknown",2822,0.762084796111261,"Has_Heavy_Truck"
+"1","Unknown",235,0.0634620577909803,"Has_Heavy_Truck"
+"Missing predictor","Unknown",646,0.174453146097759,"Has_Heavy_Truck"
+"0","Known",28309,0.95127524446386,"Has_Bus"
+"1","Known",692,0.023253469538627,"Has_Bus"
+"Missing predictor","Known",758,0.0254712859975134,"Has_Bus"
+"0","Unknown",2950,0.796651363759114,"Has_Bus"
+"1","Unknown",101,0.0272751822846341,"Has_Bus"
+"Missing predictor","Unknown",652,0.176073453956252,"Has_Bus"
+"0","Known",28315,0.95147686414194,"Has_Motorcycle"
+"1","Known",684,0.0229846433011862,"Has_Motorcycle"
+"Missing predictor","Known",760,0.0255384925568736,"Has_Motorcycle"
+"0","Unknown",2948,0.796111261139616,"Has_Motorcycle"
+"1","Unknown",102,0.0275452335943829,"Has_Motorcycle"
+"Missing predictor","Unknown",653,0.176343505266001,"Has_Motorcycle"
+"0","Known",28847,0.969353808931752,"Has_Other_Vehicle"
+"1","Known",147,0.00493968211297423,"Has_Other_Vehicle"
+"Missing predictor","Known",765,0.025706508955274,"Has_Other_Vehicle"
+"0","Unknown",3019,0.815284904131785,"Has_Other_Vehicle"
+"1","Unknown",27,0.00729138536321901,"Has_Other_Vehicle"
+"Missing predictor","Unknown",657,0.177423710504996,"Has_Other_Vehicle"

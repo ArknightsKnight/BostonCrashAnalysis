@@ -1,363 +1,100 @@
-#   Import, clean, and preprocess the original crash dataset.
-#   Construct datasets for exploratory data analysis and
-#   logistic regression.
-#
-# Dates:
-#   2017-2023
-#
-# tasks:
-#   1. Import the original dataset.
-#   2. Select relevant variables and process dates.
-#   3. Standardize missing values.
-#   4. Create a binary injury outcome.
-#   5. Process time of day.
-#   6. Process collision types.
-#   7. Process weather conditions.
-#   8. Process road surface conditions.
-#   9. Process vehicle configurations.
-#  10. Process number of vehicles.
-#  11. Verify data quality.
-#  12. Construct final analysis datasets.
-#
-# Outcome definition:
-#   Injury = 0: Property damage only (no injury)
-#   Injury = 1: Non-fatal or fatal injury
-#   Injury = NA: Unknown or unreported injury outcome
-
-
-
-
-
-library(tidyverse)
-library(lubridate)
-
-# --------------------------------------------------
-# 1. Import data
-# --------------------------------------------------
-
-file_path <- "data/CrashDetails_3502go4l2hwczltwv4fti1x4.csv"
-
-file_lines <- readLines(file_path, warn = FALSE)
-
-header_line <- which(
-  str_detect(file_lines, "^Crash_Number,")
-)[1]
-
-crash_raw <- read_csv(
-  I(paste(
-    file_lines[header_line:length(file_lines)],
-    collapse = "\n"
-  )),
-  show_col_types = FALSE
-)
-
-
-# --------------------------------------------------
-# 2. Select variables and process dates
-# --------------------------------------------------
-
-crash_data <- crash_raw %>%
-  select(
-    Crash_Number,
-    Crash_Date,
-    Crash_Time,
-    Crash_Severity,
-    Number_of_Vehicles,
-    Total_Nonfatal_Injuries,
-    Total_Fatal_Injuries,
-    Manner_of_Collision,
-    Vehicle_Configuration,
-    Road_Surface_Condition,
-    Weather_Condition
-  ) %>%
-  mutate(
-    Crash_Date = dmy(Crash_Date),
-    Year = year(Crash_Date),
-    Month = month(Crash_Date)
-  ) %>%
-  filter(between(Year, 2017, 2023))
-
-
-# --------------------------------------------------
-# 3. Standardize missing values
-# --------------------------------------------------
-
+# DS 5110 | Boston crash analysis | clean the December 6 export.
+# Run from the repository root. One observation is one reported crash.
+file_path <- 'data/CrashDetails_3502go4l2hwczltwv4fti1x4.csv'
+dir.create('results', showWarnings = FALSE)
+dir.create('figures', showWarnings = FALSE)
+crash_raw <- read.csv(file_path, check.names = FALSE, colClasses = 'character',
+                      na.strings = c('', 'NA'), fill = TRUE)
+# The export includes three non-crash footer rows. Filter explicitly.
+valid <- grepl('^[0-9]+$', crash_raw[['Crash Number']]) &
+  trimws(crash_raw[['City Town Name']]) == 'BOSTON'
+raw <- crash_raw[which(valid), ]
 clean_category <- function(x) {
-  x <- str_squish(x)
-  
-  x[str_to_lower(x) %in%
-      c("unknown", "not reported", "")] <- NA_character_
-  
-  return(x)
+  x <- trimws(gsub('[[:space:]]+', ' ', x))
+  x[tolower(x) %in% c('', 'unknown', 'not reported')] <- NA_character_
+  x
 }
-
-crash_data <- crash_data %>%
-  mutate(across(where(is.character), clean_category))
-
-
-# --------------------------------------------------
-# 4. Create binary injury outcome
-# --------------------------------------------------
-
-crash_data <- crash_data %>%
-  mutate(
-    Injury = case_when(
-      Crash_Severity %in%
-        c("Fatal injury", "Non-fatal injury") ~ 1L,
-      
-      Crash_Severity ==
-        "Property damage only (none injured)" ~ 0L,
-      
-      TRUE ~ NA_integer_
-    )
-  )
-
-unknown_outcomes <- crash_data %>%
-  filter(is.na(Injury))
-
-crash_clean <- crash_data %>%
-  filter(!is.na(Injury))
-
-
-# --------------------------------------------------
-# 5. Process time of day
-# --------------------------------------------------
-
-crash_clean <- crash_clean %>%
-  mutate(
-    Hour = hour(Crash_Time),
-    
-    Time_Period = case_when(
-      between(Hour, 0, 5)   ~ "Night",
-      between(Hour, 6, 11)  ~ "Morning",
-      between(Hour, 12, 17) ~ "Afternoon",
-      between(Hour, 18, 23) ~ "Evening"
-    ),
-    
-    Time_Period = factor(
-      Time_Period,
-      levels = c(
-        "Morning", "Afternoon", "Evening", "Night"
-      )
-    )
-  )
-
-
-# --------------------------------------------------
-# 6. Process collision types
-# --------------------------------------------------
-
-crash_clean <- crash_clean %>%
-  mutate(
-    Collision_Type = factor(Manner_of_Collision),
-    Collision_Type = relevel(
-      Collision_Type,
-      ref = "Rear-end"
-    )
-  )
-
-# --------------------------------------------------
-# 7. Process weather conditions
-# --------------------------------------------------
-
-crash_clean <- crash_clean %>%
-  mutate(
-    Weather = case_when(
-      str_detect(Weather_Condition, "Unknown") ~ NA_character_,
-      
-      str_detect(Weather_Condition, "Snow|Sleet") ~
-        "Winter precipitation",
-      
-      str_detect(Weather_Condition,
-                 "Fog|crosswinds|Blowing sand|Other") ~
-        "Other adverse weather",
-      
-      str_detect(Weather_Condition, "Rain") ~ "Rain",
-      
-      str_detect(Weather_Condition, "Cloudy") ~ "Cloudy",
-      
-      str_detect(Weather_Condition, "Clear") ~ "Clear",
-      
-      TRUE ~ NA_character_
-    ),
-    
-    Weather = relevel(factor(Weather), ref = "Clear")
-  )
-
-# --------------------------------------------------
-# 8. Process road surface conditions
-# --------------------------------------------------
-
-crash_clean <- crash_clean %>%
-  mutate(
-    Road_Condition = case_when(
-      Road_Surface_Condition == "Dry" ~ "Dry",
-      
-      Road_Surface_Condition %in%
-        c("Wet", "Water (standing, moving)") ~ "Wet",
-      
-      Road_Surface_Condition %in%
-        c("Snow", "Ice", "Slush") ~ "Snow/Ice",
-      
-      Road_Surface_Condition %in%
-        c("Sand, mud, dirt, oil, gravel", "Other") ~ "Other",
-      
-      TRUE ~ NA_character_
-    ),
-    
-    Road_Condition = relevel(
-      factor(Road_Condition), ref = "Dry"
-    )
-  )
-
-# --------------------------------------------------
-# 9. Process vehicle configurations
-# --------------------------------------------------
-
+crash_data <- data.frame(
+  Crash_Number = raw[['Crash Number']],
+  Crash_Date = as.Date(raw[['Crash Date']], format = '%m/%d/%Y'),
+  Crash_Time = clean_category(raw[['Crash Time']]),
+  Crash_Severity = clean_category(raw[['Crash Severity']]),
+  Number_of_Vehicles = as.integer(raw[['Number of Vehicles']]),
+  Total_Nonfatal_Injuries = as.integer(raw[['Total Non-Fatal Injuries']]),
+  Total_Fatal_Injuries = as.integer(raw[['Total Fatalities']]),
+  Manner_of_Collision = clean_category(raw[['Manner of Collision']]),
+  Vehicle_Configuration = clean_category(raw[['Vehicle Configuration (All Vehicles)']]),
+  Road_Surface_Condition = clean_category(raw[['Road Surface Condition']]),
+  Weather_Condition = clean_category(raw[['Weather Conditions']]), stringsAsFactors = FALSE)
+crash_data$Year <- as.integer(format(crash_data$Crash_Date, '%Y'))
+crash_data$Month <- as.integer(format(crash_data$Crash_Date, '%m'))
+stopifnot(!anyNA(crash_data$Year), all(crash_data$Year == as.integer(raw[['Crash Year']])))
+crash_data <- subset(crash_data, Year >= 2017 & Year <= 2023)
+stopifnot(!anyDuplicated(crash_data$Crash_Number))
+# Do not infer an outcome from missing injury counts.
+crash_data$Injury <- ifelse(crash_data$Crash_Severity %in% c('Fatal injury', 'Non-fatal injury'), 1L,
+  ifelse(crash_data$Crash_Severity %in% 'Property damage only (none injured)', 0L, NA_integer_))
+# Parse 12-hour AM/PM time, independent of system locale/time zone.
+clock <- crash_data$Crash_Time
+ok <- !is.na(clock) & grepl('^[0-9]{1,2}:[0-9]{2} [AP]M$', clock)
+crash_data$Hour <- NA_integer_
+crash_data$Hour[ok] <- as.integer(sub(':.*', '', clock[ok])) %% 12L +
+  12L * grepl('PM$', clock[ok])
+crash_data$Time_Period <- cut(crash_data$Hour, breaks = c(-1,5,11,17,23),
+  labels = c('Night','Morning','Afternoon','Evening'))
+crash_data$Time_Period <- relevel(crash_data$Time_Period, 'Morning')
+# Retain the original collision labels; reference categories are explicit.
+crash_data$Collision_Type <- relevel(factor(crash_data$Manner_of_Collision), 'Rear-end')
+w <- crash_data$Weather_Condition
+weather <- rep(NA_character_, length(w))
+# Mixed conditions: winter > other adverse > rain > cloudy > clear.
+weather[grepl('Clear', w)] <- 'Clear'
+weather[grepl('Cloudy', w)] <- 'Cloudy'
+weather[grepl('Rain', w)] <- 'Rain'
+weather[grepl('Fog|crosswinds|Blowing sand|Other', w)] <- 'Other adverse weather'
+weather[grepl('Snow|Sleet', w)] <- 'Winter precipitation'
+weather[grepl('Unknown|Not Reported', w, ignore.case = TRUE)] <- NA_character_
+crash_data$Weather <- relevel(factor(weather), 'Clear')
+r <- crash_data$Road_Surface_Condition
+road <- rep(NA_character_, length(r))
+road[r %in% 'Dry'] <- 'Dry'
+road[r %in% c('Wet','Water (standing, moving)')] <- 'Wet'
+road[r %in% c('Snow','Ice','Slush')] <- 'Snow/Ice'
+road[r %in% c('Sand, mud, dirt, oil, gravel','Other')] <- 'Other'
+crash_data$Road_Condition <- relevel(factor(road), 'Dry')
+# A type observed in an incomplete description is a known positive;
+# absence is unknown unless all vehicle descriptions are valid and present.
 vehicle_indicator <- function(x, n, pattern) {
-  case_when(
-    str_detect(x, pattern) ~ 1L,
-    
-    is.na(x) |
-      str_detect(x, "Unknown vehicle configuration|Reported but invalid") |
-      str_detect(x, "\\(Passen$") |
-      str_count(x, "V[0-9]+:") != n ~ NA_integer_,
-    
-    TRUE ~ 0L
-  )
+  matches <- gregexpr('V[0-9]+:', ifelse(is.na(x), '', x))
+  count <- lengths(regmatches(ifelse(is.na(x), '', x), matches))
+  incomplete <- is.na(x) | is.na(n) | n < 1 | count != n |
+    grepl('Unknown vehicle configuration|Reported but invalid|\\(Passen$', x)
+  ifelse(grepl(pattern, x), 1L, ifelse(incomplete, NA_integer_, 0L))
 }
-
-crash_clean <- crash_clean %>%
-  mutate(
-    Has_Passenger_Car = vehicle_indicator(
-      Vehicle_Configuration,
-      Number_of_Vehicles,
-      "Passenger car"
-    ),
-    
-    Has_Light_Truck = vehicle_indicator(
-      Vehicle_Configuration,
-      Number_of_Vehicles,
-      "Light truck"
-    ),
-    
-    Has_Heavy_Truck = vehicle_indicator(
-      Vehicle_Configuration,
-      Number_of_Vehicles,
-      "Single-unit truck|Truck/trailer|Tractor|Truck tractor|Unknown heavy truck"
-    ),
-    
-    Has_Bus = vehicle_indicator(
-      Vehicle_Configuration,
-      Number_of_Vehicles,
-      "Bus"
-    ),
-    
-    Has_Motorcycle = vehicle_indicator(
-      Vehicle_Configuration,
-      Number_of_Vehicles,
-      "Motorcycle|MOPED"
-    ),
-    
-    Has_Other_Vehicle = vehicle_indicator(
-      Vehicle_Configuration,
-      Number_of_Vehicles,
-      "\\(Other\\)|Low Speed Vehicle|Motor home|All Terrain Vehicle"
-    )
-  )
-
-# --------------------------------------------------
-# 10. Process number of vehicles
-# --------------------------------------------------
-
-crash_clean <- crash_clean %>%
-  mutate(
-    Vehicle_Count = case_when(
-      Number_of_Vehicles == 1 ~ "Single vehicle",
-      Number_of_Vehicles == 2 ~ "Two vehicles",
-      Number_of_Vehicles == 3 ~ "Three vehicles",
-      Number_of_Vehicles >= 4 ~ "Four or more vehicles",
-      TRUE ~ NA_character_
-    ),
-    
-    Vehicle_Count = relevel(
-      factor(Vehicle_Count),
-      ref = "Two vehicles"
-    )
-  )
-
-# --------------------------------------------------
-# 11. Data verification
-# --------------------------------------------------
-
-# Dataset dimensions
-print(dim(crash_data))
-print(dim(unknown_outcomes))
-print(dim(crash_clean))
-
-# Duplicate crash IDs
-print(sum(duplicated(crash_data$Crash_Number)))
-
-# Missing values
-print(colSums(is.na(crash_clean)))
-
-# Outcome and categorical distributions
-print(table(crash_clean$Injury))
-print(table(crash_clean$Time_Period))
-print(table(crash_clean$Collision_Type, useNA = "ifany"))
-print(table(crash_clean$Weather, useNA = "ifany"))
-print(table(crash_clean$Road_Condition, useNA = "ifany"))
-print(table(crash_clean$Vehicle_Count, useNA = "ifany"))
-
-# Vehicle indicator distributions
-crash_clean %>%
-  select(starts_with("Has_")) %>%
-  lapply(table, useNA = "ifany") %>%
-  print()
-
-# Dataset structure
-glimpse(crash_clean)
-
-# --------------------------------------------------
-# 12. Construct final analysis datasets
-# --------------------------------------------------
-
-# Dataset for exploratory data analysis
-crash_eda <- crash_clean %>%
-  select(
-    Crash_Number,
-    Year,
-    Month,
-    Hour,
-    Injury,
-    Time_Period,
-    Collision_Type,
-    Weather,
-    Road_Condition,
-    Vehicle_Count,
-    starts_with("Has_")
-  )
-
-# Complete-case dataset for logistic regression
-crash_model <- crash_eda %>%
-  drop_na()
-
-# Check dataset dimensions
-print(dim(crash_eda))
-print(dim(crash_model))
-
-# Check missing values
-print(colSums(is.na(crash_model)))
-
-# Check number of excluded records
-print(nrow(crash_eda) - nrow(crash_model))
-
-# Check percentage of retained records
-print(nrow(crash_model) / nrow(crash_eda) * 100)
-
-# Compare injury distributions
-print(prop.table(table(crash_eda$Injury)) * 100)
-print(prop.table(table(crash_model$Injury)) * 100)
-
-# Check final model dataset structure
-glimpse(crash_model)
+patterns <- c(Has_Passenger_Car='Passenger car', Has_Light_Truck='Light truck',
+  Has_Heavy_Truck='Single-unit truck|Truck/trailer|Tractor|Truck tractor|Unknown heavy truck',
+  Has_Bus='Bus', Has_Motorcycle='Motorcycle|MOPED',
+  Has_Other_Vehicle='\\(Other\\)|Low Speed Vehicle|Motor home|All Terrain Vehicle')
+for (v in names(patterns)) crash_data[[v]] <- vehicle_indicator(
+  crash_data$Vehicle_Configuration, crash_data$Number_of_Vehicles, patterns[[v]])
+n <- crash_data$Number_of_Vehicles
+crash_data$Vehicle_Count <- factor(ifelse(n == 1, 'Single vehicle',
+  ifelse(n == 2, 'Two vehicles', ifelse(n == 3, 'Three vehicles',
+  ifelse(n >= 4, 'Four or more vehicles', NA_character_)))),
+  levels = c('Two vehicles','Single vehicle','Three vehicles','Four or more vehicles'))
+unknown_outcomes <- subset(crash_data, is.na(Injury))
+crash_clean <- subset(crash_data, !is.na(Injury))
+predictors <- c('Time_Period','Collision_Type','Weather','Road_Condition','Vehicle_Count',names(patterns))
+crash_eda <- crash_clean[c('Crash_Number','Year','Month','Hour','Injury',predictors)]
+crash_model <- crash_eda[complete.cases(crash_eda), ]
+stopifnot(!anyNA(crash_model), all(crash_model$Injury %in% 0:1))
+flow <- data.frame(stage=c('CSV rows including footer','Boston crash records','Study-period crashes',
+  'Known outcomes','Unknown outcomes','Complete cases','Known outcomes excluded'),
+  n=c(nrow(crash_raw),nrow(raw),nrow(crash_data),nrow(crash_eda),nrow(unknown_outcomes),
+  nrow(crash_model),nrow(crash_eda)-nrow(crash_model)))
+missingness <- data.frame(variable=names(crash_eda), missing=colSums(is.na(crash_eda)))
+write.csv(flow,'results/data_flow.csv',row.names=FALSE)
+write.csv(missingness,'results/missingness.csv',row.names=FALSE)
+write.csv(crash_eda,'data/crash_eda.csv',row.names=FALSE)
+write.csv(crash_model,'data/crash_model.csv',row.names=FALSE)
+print(flow); print(missingness); print(prop.table(table(crash_eda$Injury))); print(prop.table(table(crash_model$Injury)))
